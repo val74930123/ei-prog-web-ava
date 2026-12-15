@@ -31,30 +31,31 @@ Desplegar la plataforma de forma full-stack (frontend en Vercel, backend en Rend
 
 Revisamos la aplicación con Lighthouse para conocer su estado y ver qué podemos mejorar.
 
-- **Enlace revisado:** [pegar URL]
-- **Entorno:** Local / Producción
-- **Fecha:** [fecha]
-- **Dispositivo:** Móvil / Escritorio
+- **Enlace revisado:** https://ei-prog-web-ava.vercel.app
+- **Entorno:** Producción
+- **Fecha:** 15/12/2026
+- **Dispositivo:** Escritorio
 
 **Resultados de Lighthouse**
-- Rendimiento: [puntaje]
-- Accesibilidad: [puntaje]
-- Prácticas recomendadas: [puntaje]
-- SEO: [puntaje]
+- Rendimiento: 100
+- Accesibilidad: 97
+- Prácticas recomendadas: 77
+- SEO: 90
 
 **¿Qué encontramos?**
-- [Hallazgo importante y qué significa para la aplicación.]
+- Falta una región principal `<main>`, que ayuda a las personas que navegan con lectores de pantalla.
+- Falta una descripción de la página para buscadores.
+- Lighthouse marcó la cookie de sesión como cookie de terceros porque la aplicación está en Vercel y la API en Render.
 
 **¿Qué proponemos mejorar?**
-- [Mejora propuesta y por qué ayudaría.]
+- Agregar la región `<main>` y una descripción de la página.
+- Revisar con el equipo la configuración de la cookie y su funcionamiento entre Vercel y Render.
 
 **Pruebas realizadas**
-- [Qué probamos y qué ocurrió.]
-
-**Evidencias**
+- Iniciamos sesión y comprobamos que se cargara la lista de solicitudes.
 
 **Conclusión**
-[En pocas palabras, cómo quedó la aplicación y cuál sería el siguiente paso.]** 
+La página obtuvo 100 en rendimiento. La auditoría también mostró mejoras posibles en accesibilidad, prácticas recomendadas y seo.
 
 ## 3. Cómo ejecutar o revisar
 

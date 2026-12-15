@@ -11,7 +11,7 @@
 |---|---|---|
 | [Valeria Ravina Pérez] | [Base de datos y backend en la nube (Act. 1A)] | [Configuración de MongoDB Atlas, conexión del backend con Mongoose y despliegue del backend en Render con sus variables de entorno] |
 | [Alejandro Daniel Quispe Nieto] | [Auditoría con Lighthouse, pruebas funcionales y documentación de la Actividad 4] | [Ejecución de la auditoría Lighthouse en producción, registro de resultados y hallazgos, propuesta de mejoras y pruebas funcionales de inicio de sesión, registro de solicitudes y cierre de sesión.] |
-| [Nombre 3] | [Rol] | [Aporte] |
+| [Alejandro Chero Izaguirre] | [Seguridad de la aplicación desplegada (Act. 3)] | [Implementación de Helmet.js en Express, protección CSRF mediante middleware, integración del token CSRF en React y pruebas de seguridad] |
 | [Nombre 4] | [Rol] | [Aporte] |
 | [Nombre 5] | [Rol] | [Aporte] |
 
@@ -84,7 +84,7 @@ Las evidencias se encuentran en la carpeta `docs/`
 |---|---|---|---|---|---|
 | [Valeria Ravina Pérez] | [Alta] | [Alta] | [Alta] | [Sí] | [Commits en GitHub y capturas de la Act. 1A en `docs/evidencias-act1A/`] |
 | [Alejandro Daniel Quispe Nieto] | [Alta] | [Alta] | [Alta] | [Sí | [evidencias en `docs/evidencias-act4/`] |
-| [Nombre 3] | [Alta/Media/Baja] | [Alta/Media/Baja] | [Alta/Media/Baja] | [Sí/No] | [Commits, avances, etc.] |
+| [Alejandro Chero Izaguirre] | [Alta] | [Alta] | [Alta] | [Sí/No] | [Commits en GitHub: (Act. 3)] |
 | [Nombre 4] | [Alta/Media/Baja] | [Alta/Media/Baja] | [Alta/Media/Baja] | [Sí/No] | [Commits, avances, etc.] |
 | [Nombre 5] | [Alta/Media/Baja] | [Alta/Media/Baja] | [Alta/Media/Baja] | [Sí/No] | [Commits, avances, etc.] |
 

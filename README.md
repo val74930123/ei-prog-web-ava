@@ -28,10 +28,10 @@ Desplegar la plataforma de forma full-stack (frontend en Vercel, backend en Rend
 - **Actividad 2**
 - **Actividad 3** – Seguridad de la aplicación desplegada: se implementaron medidas de seguridad en el backend y frontend para reducir riesgos comunes en aplicaciones web.
 
-- HTTPS/SSL: la aplicación utiliza HTTPS en las direcciones de producción de Vercel y Render, permitiendo cifrar la comunicación entre el navegador y los servidores.
-- Protección contra XSS: React escapa automáticamente el contenido interpolado en JSX, evitando que los datos ingresados se interpreten directamente como código HTML o JavaScript. Se evita el uso de dangerouslySetInnerHTML para mostrar contenido no confiable.
-- Protección contra CSRF: se implementó un middleware que genera y verifica tokens CSRF. El frontend envía el token mediante el encabezado X-CSRF-Token en las operaciones que modifican información. El backend rechaza las solicitudes sin un token válido con una respuesta HTTP 403.
-- Helmet.js: se instaló y configuró Helmet.js en Express para establecer cabeceras HTTP de seguridad, como Content-Security-Policy, Strict-Transport-Security, X-Content-Type-Options y X-Frame-Options.
+  - HTTPS/SSL: la aplicación utiliza HTTPS en las direcciones de producción de Vercel y Render, permitiendo cifrar la comunicación entre el navegador y los servidores.
+  - Protección contra XSS: React escapa automáticamente el contenido interpolado en JSX, evitando que los datos ingresados se interpreten directamente como código HTML o JavaScript. Se evita el uso de dangerouslySetInnerHTML para mostrar contenido no confiable.
+  - Protección contra CSRF: se implementó un middleware que genera y verifica tokens CSRF. El frontend envía el token mediante el encabezado X-CSRF-Token en las operaciones que modifican información. El backend rechaza las solicitudes sin un token válido con una respuesta HTTP 403.
+  - Helmet.js: se instaló y configuró Helmet.js en Express para establecer cabeceras HTTP de seguridad, como Content-Security-Policy, Strict-Transport-Security, X-Content-Type-Options y X-Frame-Options.
 
 Pruebas realizadas: se comprobó localmente el inicio de sesión, el registro de solicitudes y el rechazo de una solicitud sin token CSRF.
 - **Actividad 4**- revisión de la aplicación

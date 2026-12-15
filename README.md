@@ -58,7 +58,9 @@ Revisamos la aplicación con Lighthouse para conocer su estado y ver qué podemo
 - Cerré sesión y volvió a aparecer la pantalla de acceso.
 
 **Conclusión**
-La página obtuvo 100 en rendimiento. La auditoría también mostró mejoras posibles en accesibilidad, prácticas recomendadas y seo.
+- La aplicación obtuvo 100 en rendimiento y completó correctamente las pruebas de inicio de sesión y registro de solicitudes.
+- Lighthouse identificó mejoras posibles en accesibilidad, prácticas recomendadas y SEO.
+- El equipo propone agregar `<main>`, incluir una descripción para buscadores y revisar la compatibilidad de la cookie entre Vercel y Render.
 
 ## 3. Cómo ejecutar o revisar
 

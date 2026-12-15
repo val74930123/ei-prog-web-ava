@@ -27,7 +27,7 @@ Desplegar la plataforma de forma full-stack (frontend en Vercel, backend en Rend
 - **Actividad 1 – Despliegue full-stack en la nube (Parte A: base de datos y backend):** se creó un clúster gratuito en MongoDB Atlas (`solicitudes_db`) y se conectó el backend de Express mediante Mongoose, usando la variable de entorno `MONGODB_URI`. Luego se desplegó el backend en Render (https://ei-prog-web-ava.onrender.com) con sus variables de entorno, y se ajustó la cookie de sesión (`SameSite=None` y `Secure`) para que funcione entre Vercel y Render.
 - **Actividad 2**
 - **Actividad 3** 
-- **Actividad 4 - ## Actividad 4: revisión de la aplicación
+- **Actividad 4 - revisión de la aplicación
 
 Revisamos la aplicación con Lighthouse para conocer su estado y ver qué podemos mejorar.
 

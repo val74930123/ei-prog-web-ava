@@ -10,7 +10,7 @@
 | Integrante | Rol | Aporte principal |
 |---|---|---|
 | [Valeria Ravina Pérez] | [Base de datos y backend en la nube (Act. 1A)] | [Configuración de MongoDB Atlas, conexión del backend con Mongoose y despliegue del backend en Render con sus variables de entorno] |
-| [Nombre 2] | [Rol] | [Aporte] |
+| [Alejandro Daniel Quispe Nieto] | [Auditoría con Lighthouse, pruebas funcionales y documentación de la Actividad 4] | [Ejecución de la auditoría Lighthouse en producción, registro de resultados y hallazgos, propuesta de mejoras y pruebas funcionales de inicio de sesión, registro de solicitudes y cierre de sesión.] |
 | [Nombre 3] | [Rol] | [Aporte] |
 | [Nombre 4] | [Rol] | [Aporte] |
 | [Nombre 5] | [Rol] | [Aporte] |
@@ -52,7 +52,10 @@ Revisamos la aplicación con Lighthouse para conocer su estado y ver qué podemo
 - Revisar con el equipo la configuración de la cookie y su funcionamiento entre Vercel y Render.
 
 **Pruebas realizadas**
-- Iniciamos sesión y comprobamos que se cargara la lista de solicitudes.
+- Inicié sesión y cargó la lista de solicitudes.
+- Registré una solicitud y apareció en la lista.
+- Recargué la página y comprobé que la solicitud seguía allí.
+- Cerré sesión y volvió a aparecer la pantalla de acceso.
 
 **Conclusión**
 La página obtuvo 100 en rendimiento. La auditoría también mostró mejoras posibles en accesibilidad, prácticas recomendadas y seo.
@@ -78,7 +81,7 @@ Las evidencias se encuentran en la carpeta `docs/`
 | Integrante | Desarrollo | Pruebas | Documentación | Exposición | Evidencia de participación |
 |---|---|---|---|---|---|
 | [Valeria Ravina Pérez] | [Alta] | [Alta] | [Alta] | [Sí] | [Commits en GitHub y capturas de la Act. 1A en `docs/evidencias-act1A/`] |
-| [Nombre 2] | [Alta/Media/Baja] | [Alta/Media/Baja] | [Alta/Media/Baja] | [Sí/No] | [Commits, avances, etc.] |
+| [Alejandro Daniel Quispe Nieto] | [Alta] | [Alta] | [Alta] | [Sí | [evidencias en `docs/evidencias-act4/`] |
 | [Nombre 3] | [Alta/Media/Baja] | [Alta/Media/Baja] | [Alta/Media/Baja] | [Sí/No] | [Commits, avances, etc.] |
 | [Nombre 4] | [Alta/Media/Baja] | [Alta/Media/Baja] | [Alta/Media/Baja] | [Sí/No] | [Commits, avances, etc.] |
 | [Nombre 5] | [Alta/Media/Baja] | [Alta/Media/Baja] | [Alta/Media/Baja] | [Sí/No] | [Commits, avances, etc.] |
@@ -95,6 +98,10 @@ Todos los integrantes deben participar en la exposición con sus cámaras prendi
 - Las variables de entorno permiten mantener claves y cadenas de conexión fuera del código y del repositorio, y usar valores distintos en local y en producción.
 - Pasar de datos en memoria a MongoDB Atlas hace que la información quede guardada en una base remota. Se comprobó el flujo completo: inicio de sesión, registro de una solicitud desde el frontend y su almacenamiento en Atlas.
 - Cuando el frontend y el backend están en dominios distintos, la cookie de sesión necesita una configuración específica en producción (`SameSite=None` y `Secure`), algo que no se nota al trabajar en local.
+- La aplicación obtuvo 100 en rendimiento, 97 en accesibilidad, 77 en prácticas recomendadas y 90 en SEO.
+- Las pruebas confirmaron que se puede iniciar sesión, registrar una solicitud y cerrar sesión.
+- Lighthouse señaló que conviene agregar una región `<main>`, una descripción para buscadores y revisar la compatibilidad de la cookie de sesión entre Vercel y Render.
+- Estas mejoras ayudarían a que la aplicación sea más accesible y compatible con distintos navegadores.
 - [COMPLETAR cuando el equipo termine las Act. 3 y 4: conclusión sobre seguridad (HTTPS/SSL, XSS, CSRF y Helmet.js) y sobre la auditoría de Lighthouse.]
 
 ---

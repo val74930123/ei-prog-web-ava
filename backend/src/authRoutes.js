@@ -3,6 +3,7 @@ import { Router } from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { verificarToken } from './middleware/authMiddleware.js';
+import { generarTokenCSRF, verificarCSRF, verificarOrigen } from './middleware/csrfMiddleware.js';
 
 const router = Router();
 
@@ -14,7 +15,7 @@ const cookieOptions = {
 };
 
 // LOGIN
-router.post('/login', async (req, res) => {
+router.post('/login', verificarOrigen, async (req, res) => {
     try {
         const { email, password } = req.body;
 
@@ -69,8 +70,15 @@ router.get('/me', verificarToken, (req, res) => {
     });
 });
 
+// OBTENER TOKEN CSRF
+router.get('/csrf', verificarToken, (req, res) => {
+    return res.json({
+        csrfToken: generarTokenCSRF(req)
+    });
+});
+
 // LOGOUT
-router.post('/logout', (req, res) => {
+router.post('/logout', verificarOrigen, verificarCSRF, (req, res) => {
     res.clearCookie('token', cookieOptions);
 
     return res.json({

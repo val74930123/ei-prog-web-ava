@@ -1,3 +1,4 @@
+
 import {
     createContext,
     useCallback,
@@ -6,7 +7,10 @@ import {
     useMemo,
     useState
 } from 'react'
-import api, { registrarManejadorSesionExpirada } from './api'
+import api, {
+    registrarManejadorSesionExpirada,
+    establecerTokenCSRF
+} from './api'
 
 const AuthContext = createContext(null)
 
@@ -17,16 +21,24 @@ export function AuthProvider({ children }) {
     // true cuando una petición protegida devolvió 401 con la app ya abierta
     const [sesionExpirada, setSesionExpirada] = useState(false)
 
-    // Al iniciar React: se le pregunta al backend si la cookie sigue siendo válida
+    // Comprobar la sesión y obtener el token CSRF al iniciar React
     useEffect(() => {
         let activo = true
 
         const verificarSesion = async () => {
             try {
                 const { data } = await api.get('/auth/me')
-                if (activo) setUsuario(data.usuario)
+                const respuestaCSRF = await api.get('/auth/csrf')
+
+                if (activo) {
+                    establecerTokenCSRF(respuestaCSRF.data.csrfToken)
+                    setUsuario(data.usuario)
+                }
             } catch {
-                if (activo) setUsuario(null)
+                if (activo) {
+                    establecerTokenCSRF(null)
+                    setUsuario(null)
+                }
             } finally {
                 if (activo) setCargando(false)
             }
@@ -39,9 +51,10 @@ export function AuthProvider({ children }) {
         }
     }, [])
 
-    // Si cualquier petición protegida devuelve 401, se cierra la sesión en pantalla
+    // Si una petición protegida devuelve 401, se cierra la sesión en pantalla
     useEffect(() => {
         registrarManejadorSesionExpirada(() => {
+            establecerTokenCSRF(null)
             setUsuario(null)
             setSesionExpirada(true)
         })
@@ -51,8 +64,13 @@ export function AuthProvider({ children }) {
 
     const login = useCallback(async (email, password) => {
         const { data } = await api.post('/auth/login', { email, password })
+
+        const respuestaCSRF = await api.get('/auth/csrf')
+        establecerTokenCSRF(respuestaCSRF.data.csrfToken)
+
         setUsuario(data.usuario)
         setSesionExpirada(false)
+
         return data.usuario
     }, [])
 
@@ -62,6 +80,7 @@ export function AuthProvider({ children }) {
         } catch (error) {
             console.error('No se pudo cerrar la sesión en el servidor:', error)
         } finally {
+            establecerTokenCSRF(null)
             setUsuario(null)
             setSesionExpirada(false)
         }

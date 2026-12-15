@@ -7,9 +7,13 @@ import authRoutes from './authRoutes.js';
 import { verificarToken } from './middleware/authMiddleware.js';
 import { conectarDB } from './config/database.js';
 import Solicitud from './models/Solicitud.js';
+import helmet from 'helmet';
+import { verificarCSRF, verificarOrigen } from './middleware/csrfMiddleware.js';
 
 const app = express();
 const PORT = Number(process.env.PORT) || 4000;
+
+app.use(helmet());
 
 app.use(cors({
     origin: process.env.FRONTEND_URL || 'http://localhost:5173',
@@ -79,7 +83,7 @@ app.get('/api/solicitudes/:id', async (req, res) => {
 });
 
 
-app.post('/api/solicitudes', async (req, res) => {
+app.post('/api/solicitudes', verificarOrigen, verificarCSRF, async (req, res) => {
     try {
         const { titulo, solicitante } = req.body;
 

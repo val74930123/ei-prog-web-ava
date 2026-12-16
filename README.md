@@ -12,7 +12,7 @@
 | [Valeria Ravina Pérez] | [Base de datos y backend en la nube (Act. 1A)] | [Configuración de MongoDB Atlas, conexión del backend con Mongoose y despliegue del backend en Render con sus variables de entorno] |
 | [Alejandro Daniel Quispe Nieto] | [Auditoría con Lighthouse, pruebas funcionales y documentación de la Actividad 4] | [Ejecución de la auditoría Lighthouse en producción, registro de resultados y hallazgos, propuesta de mejoras y pruebas funcionales de inicio de sesión, registro de solicitudes y cierre de sesión.] |
 | [Alejandro Chero Izaguirre] | [Seguridad de la aplicación desplegada (Act. 3)] | [Implementación de Helmet.js en Express, protección CSRF mediante middleware, integración del token CSRF en React y pruebas de seguridad] |
-| [Nombre 4] | [Rol] | [Aporte] |
+| Ian Palmieri | Despliegue del frontend en Vercel (Act. 1B) | Configuración y publicación del frontend React en Vercel, configuración de variables de entorno, ajustes de compilación con Vite y configuración de rutas SPA mediante vercel.json. |
 | [Nombre 5] | [Rol] | [Aporte] |
 
 ## 2. Descripción y objetivo
@@ -25,6 +25,30 @@ Desplegar la plataforma de forma full-stack (frontend en Vercel, backend en Rend
 
 **Solución desarrollada:**  
 - **Actividad 1** – Despliegue full-stack en la nube (Parte A: base de datos y backend):** se creó un clúster gratuito en MongoDB Atlas (`solicitudes_db`) y se conectó el backend de Express mediante Mongoose, usando la variable de entorno `MONGODB_URI`. Luego se desplegó el backend en Render (https://ei-prog-web-ava.onrender.com) con sus variables de entorno, y se ajustó la cookie de sesión (`SameSite=None` y `Secure`) para que funcione entre Vercel y Render.
+### Actividad 1B – Despliegue del frontend en Vercel
+
+Se realizó el despliegue de la interfaz frontend de la Plataforma de Gestión de Solicitudes Académicas utilizando Vercel, conectando el proyecto React desarrollado con Vite.
+
+**Configuración realizada:**
+
+- **Plataforma:** Vercel.
+- **Framework:** Vite.
+- **Directorio raíz:** `frontend-react`.
+- **Comando de compilación:** `npm run build`.
+- **Directorio de salida:** `dist`.
+- **Variable de entorno:** `VITE_API_URL`, configurada con la dirección del backend desplegado en Render: `https://ei-prog-web-ava.onrender.com/api`.
+- **Dominio de producción:** https://ei-prog-web-ava.vercel.app
+
+**Configuración de rutas:**
+
+Se incorporó el archivo `vercel.json` dentro de `frontend-react`, utilizando una regla rewrite que dirige las solicitudes a `index.html`. Esto permite que la aplicación React gestione las rutas del lado del cliente y evita errores al acceder directamente o recargar una ruta.
+
+**Validación del despliegue:**
+
+Se comprobó que el dominio público utiliza HTTPS, que Vercel completa la compilación y que la interfaz de Gestión de Solicitudes Académicas carga correctamente.
+
+Durante las pruebas de integración con el backend se identificó una respuesta HTTP 403 relacionada con la ausencia del token CSRF. También se detectó que la conexión Git de Vercel apunta a un repositorio distinto del repositorio principal del equipo. Por ello, queda pendiente corregir la conexión y comprobar el funcionamiento completo de la autenticación y las operaciones de la plataforma.
+
 - **Actividad 2**
 - **Actividad 3** – Seguridad de la aplicación desplegada: se implementaron medidas de seguridad en el backend y frontend para reducir riesgos comunes en aplicaciones web.
 
@@ -92,7 +116,7 @@ Las evidencias se encuentran en la carpeta `docs/`
 | [Valeria Ravina Pérez] | [Alta] | [Alta] | [Alta] | [Sí] | [Commits en GitHub y capturas de la Act. 1A en `docs/evidencias-act1A/`] |
 | [Alejandro Daniel Quispe Nieto] | [Alta] | [Alta] | [Alta] | [Sí | [evidencias en `docs/evidencias-act4/`] |
 | [Alejandro Chero Izaguirre] | [Alta] | [Alta] | [Alta] | [Sí/No] | [Commits en GitHub: (Act. 3)] |
-| [Nombre 4] | [Alta/Media/Baja] | [Alta/Media/Baja] | [Alta/Media/Baja] | [Sí/No] | [Commits, avances, etc.] |
+| Ian Palmieri | Alta | Media | Alta | [Sí/No] | Configuración de Vercel, despliegues de producción y capturas de evidencia en `docs/evidencias-act1B/`. |
 | [Nombre 5] | [Alta/Media/Baja] | [Alta/Media/Baja] | [Alta/Media/Baja] | [Sí/No] | [Commits, avances, etc.] |
 
 ## 6. Video de exposición

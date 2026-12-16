@@ -13,8 +13,7 @@
 | [Alejandro Daniel Quispe Nieto] | [Auditoría con Lighthouse, pruebas funcionales y documentación de la Actividad 4] | [Ejecución de la auditoría Lighthouse en producción, registro de resultados y hallazgos, propuesta de mejoras y pruebas funcionales de inicio de sesión, registro de solicitudes y cierre de sesión.] |
 | [Alejandro Chero Izaguirre] | [Seguridad de la aplicación desplegada (Act. 3)] | [Implementación de Helmet.js en Express, protección CSRF mediante middleware, integración del token CSRF en React y pruebas de seguridad] |
 | Ian Palmieri | Despliegue del frontend en Vercel (Act. 1B) | Configuración y publicación del frontend React en Vercel, configuración de variables de entorno, ajustes de compilación con Vite y configuración de rutas SPA mediante vercel.json. |
-| [Nombre 5] | [Rol] | [Aporte] |
-
+| Rodrigo Arturo Paredes Santa Cruz | Pruebas End-to-End en producción (Act. 2) | Ejecución de pruebas End-to-End en producción (Vercel y Render), validación de autenticación, creación de solicitudes (POST 201), persistencia tras recarga y verificación de datos en BD. |
 ## 2. Descripción y objetivo
 
 **Problema:**  
@@ -49,7 +48,7 @@ Se comprobó que el dominio público utiliza HTTPS, que Vercel completa la compi
 
 Durante las pruebas de integración con el backend se identificó una respuesta HTTP 403 relacionada con la ausencia del token CSRF. También se detectó que la conexión Git de Vercel apunta a un repositorio distinto del repositorio principal del equipo. Por ello, queda pendiente corregir la conexión y comprobar el funcionamiento completo de la autenticación y las operaciones de la plataforma.
 
-- **Actividad 2**
+- **Actividad 2** - Pruebas End-to-End en producción: se validó el flujo completo en `https://ei-prog-web-ava-six.vercel.app` (inicio de sesión, creación de solicitud con `POST` `201`, persistencia tras recarga y lectura JSON con `GET` `200`).
 - **Actividad 3** – Seguridad de la aplicación desplegada: se implementaron medidas de seguridad en el backend y frontend para reducir riesgos comunes en aplicaciones web.
 
   - HTTPS/SSL: la aplicación utiliza HTTPS en las direcciones de producción de Vercel y Render, permitiendo cifrar la comunicación entre el navegador y los servidores.
@@ -112,12 +111,12 @@ Las evidencias se encuentran en la carpeta `docs/`
 ## 5. Matriz de participación
 
 | Integrante | Desarrollo | Pruebas | Documentación | Exposición | Evidencia de participación |
-|---|---|---|---|---|---|
+|---|---|---|
 | [Valeria Ravina Pérez] | [Alta] | [Alta] | [Alta] | [Sí] | [Commits en GitHub y capturas de la Act. 1A en `docs/evidencias-act1A/`] |
 | [Alejandro Daniel Quispe Nieto] | [Alta] | [Alta] | [Alta] | [Sí | [evidencias en `docs/evidencias-act4/`] |
 | [Alejandro Chero Izaguirre] | [Alta] | [Alta] | [Alta] | [Sí/No] | [Commits en GitHub: (Act. 3)] |
 | Ian Palmieri | Alta | Media | Alta | [Sí/No] | Configuración de Vercel, despliegues de producción y capturas de evidencia en `docs/evidencias-act1B/`. |
-| [Nombre 5] | [Alta/Media/Baja] | [Alta/Media/Baja] | [Alta/Media/Baja] | [Sí/No] | [Commits, avances, etc.] |
+| Rodrigo Arturo Paredes Santa Cruz | Alta | Alta | Alta | Sí | Commits en GitHub y capturas End-to-End de la Act. 2 en `docs/evidencias-act2/`|
 
 ## 6. Video de exposición
 

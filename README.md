@@ -144,12 +144,12 @@ Las evidencias se encuentran en la carpeta `docs/`
 ## 5. Matriz de participación
 
 | Integrante | Desarrollo | Pruebas | Documentación | Exposición | Evidencia de participación |
-|---|---|---|
-| [Valeria Ravina Pérez] | [Alta] | [Alta] | [Alta] | [Sí] | [Commits en GitHub y capturas de la Act. 1A en `docs/evidencias-act1A/`] |
-| [Alejandro Daniel Quispe Nieto] | [Alta] | [Alta] | [Alta] | [Sí | [evidencias en `docs/evidencias-act4/`] |
-| [Alejandro Chero Izaguirre] | [Alta] | [Alta] | [Alta] | [Sí/No] | [Commits en GitHub: (Act. 3)] |
-| Ian Palmieri | Alta | Media | Alta | [Sí/No] | Configuración de Vercel, despliegues de producción y capturas de evidencia en `docs/evidencias-act1B/`. |
-| Rodrigo Arturo Paredes Santa Cruz | Alta | Alta | Alta | Sí | Commits en GitHub y capturas End-to-End de la Act. 2 en `docs/evidencias-act2/`|
+|---|---|---|---|---|---|
+| Valeria Ravina Pérez | Alta | Alta | Alta | Sí | Commits en GitHub y capturas de la Actividad 1A en `docs/evidencias-act1A/`. |
+| Alejandro Daniel Quispe Nieto | Alta | Alta | Alta | Sí | Evidencias de la Actividad 4 en `docs/evidencias-act4/`. |
+| Alejandro Chero Izaguirre | Alta | Alta | Alta | Por confirmar | Commits en GitHub relacionados con la Actividad 3. |
+| Ian Palmieri | Alta | Media | Alta | Por confirmar | Configuración de Vercel, despliegues de producción y capturas en `docs/evidencias-act1B/`. |
+| Rodrigo Arturo Paredes Santa Cruz | Alta | Alta | Alta | Sí | Commits en GitHub y capturas de la prueba end-to-end de la Actividad 2 en `docs/evidencias-act2/`. |
 
 ## 6. Video de exposición
 

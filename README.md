@@ -147,13 +147,13 @@ Las evidencias se encuentran en la carpeta `docs/`
 |---|---|---|---|---|---|
 | Valeria Ravina Pérez | Alta | Alta | Alta | Sí | Commits en GitHub y capturas de la Actividad 1A en `docs/evidencias-act1A/`. |
 | Alejandro Daniel Quispe Nieto | Alta | Alta | Alta | Sí | Evidencias de la Actividad 4 en `docs/evidencias-act4/`. |
-| Alejandro Chero Izaguirre | Alta | Alta | Alta | Si/No | Commits en GitHub relacionados con la Actividad 3. |
-| Ian Palmieri | Alta | Media | Alta | Si/No | Configuración de Vercel, despliegues de producción y capturas en `docs/evidencias-act1B/`. |
+| Alejandro Chero Izaguirre | Alta | Alta | Alta | No | Commits en GitHub relacionados con la Actividad 3. |
+| Ian Palmieri | Alta | Media | Alta | Si | Configuración de Vercel, despliegues de producción y capturas en `docs/evidencias-act1B/`. |
 | Rodrigo Arturo Paredes Santa Cruz | Alta | Alta | Alta | Sí | Commits en GitHub y capturas de la prueba end-to-end de la Actividad 2 en `docs/evidencias-act2/`. |
 
 ## 6. Video de exposición
 
-**Video público de YouTube:** [PEGAR AQUÍ EL ENLACE]
+**Video público de YouTube:** https://youtu.be/qiJiNbpquxQ?si=0iEQ2jYsvv6Dyl6B
 
 Todos los integrantes deben participar en la exposición con sus cámaras prendidas y explicar el procedimiento, la solución desarrollada y las decisiones tomadas.
 

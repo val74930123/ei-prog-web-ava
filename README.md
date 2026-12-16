@@ -23,8 +23,15 @@ En el caso progresivo "Plataforma de Gestión de Solicitudes Académicas", una s
 Desplegar la plataforma de forma full-stack (frontend en Vercel, backend en Render y base de datos en MongoDB Atlas), demostrar su funcionamiento de extremo a extremo con la configuración de entorno necesaria, aplicar medidas de seguridad (HTTPS/SSL, protección contra XSS y CSRF, y Helmet.js) y revisar el resultado con una auditoría de Lighthouse, justificando las decisiones técnicas tomadas.
 
 **Solución desarrollada:**  
-- **Actividad 1** – Despliegue full-stack en la nube (Parte A: base de datos y backend):** se creó un clúster gratuito en MongoDB Atlas (`solicitudes_db`) y se conectó el backend de Express mediante Mongoose, usando la variable de entorno `MONGODB_URI`. Luego se desplegó el backend en Render (https://ei-prog-web-ava.onrender.com) con sus variables de entorno, y se ajustó la cookie de sesión (`SameSite=None` y `Secure`) para que funcione entre Vercel y Render.
-### Actividad 1B – Despliegue del frontend en Vercel
+- **Actividad 1A – Base de datos y backend en la nube:**
+  - **MongoDB Atlas:** se creó un clúster gratuito (M0) con la base `solicitudes_db`, un usuario de base de datos para la aplicación y el acceso de red necesario para que Render pueda conectarse.
+  - **Backend con Mongoose:** el backend de Express guarda las solicitudes en Atlas, en lugar de la memoria del servidor. La conexión se lee de la variable de entorno `MONGODB_URI`, por lo que no queda escrita en el código.
+  - **Render:** el backend se desplegó como Web Service (carpeta `backend`, `npm install` y `npm start`) en https://ei-prog-web-ava.onrender.com. La ruta `GET /` responde `{"mensaje":"API funcionando"}`.
+  - **Variables de entorno:** se configuraron en Render, sin publicar sus valores: `MONGODB_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `COOKIE_SECURE`, `FRONTEND_URL` (para el CORS), `AUTH_USER`, `AUTH_PASSWORD_HASH`, `CSRF_SECRET` y `NODE_ENV`.
+  - **Cookie de sesión:** como Vercel y Render están en dominios distintos, la cookie se envía con `SameSite=None` y `Secure` cuando `COOKIE_SECURE=true`.
+  - Evidencias en `docs/evidencias-act1A/`.
+
+- **Actividad 1B – Despliegue del frontend en Vercel:**
 
 Se realizó el despliegue de la interfaz frontend de la Plataforma de Gestión de Solicitudes Académicas utilizando Vercel, conectando el proyecto React desarrollado con Vite.
 
@@ -94,13 +101,39 @@ Revisamos la aplicación con Lighthouse para conocer su estado y ver qué podemo
 
 ## 3. Cómo ejecutar o revisar
 
+**Aplicación desplegada:**
+- Frontend (Vercel): https://ei-prog-web-ava-six.vercel.app
+- Backend (Render): https://ei-prog-web-ava.onrender.com
+- Base de datos: MongoDB Atlas (`solicitudes_db`)
+
+**Ejecutar en local:**
+
 ```bash
+# Terminal 1 - Backend (puerto 4000)
+cd backend
+npm install
+npm start
+
+# Terminal 2 - Frontend (puerto 5173)
+cd frontend-react
+npm install
+npm run dev
+```
+
+**Configuración previa del backend:** copiar `backend/.env.example` como `backend/.env` y completar `JWT_SECRET` y `CSRF_SECRET` (textos largos y aleatorios), `MONGODB_URI` (cadena de conexión de MongoDB Atlas), `AUTH_USER` (correo de acceso) y `AUTH_PASSWORD_HASH` (hash bcrypt de la contraseña). Para generar el hash, desde la carpeta `backend`:
+
+```bash
+node -e "import('bcryptjs').then(b => console.log(b.default.hashSync('TU_CLAVE', 10)))
 ```
 
 **Pasos de revisión:**
-1. 
-2. 
-3. 
+1. Abrir https://ei-prog-web-ava.onrender.com y comprobar que responde `{"mensaje":"API funcionando"}`. La primera carga puede tardar hasta 50 segundos, porque el plan gratuito de Render se duerme cuando no se usa.
+2. Abrir https://ei-prog-web-ava-six.vercel.app. La aplicación muestra la pantalla de inicio de sesión.
+3. Iniciar sesión con las credenciales de revisión.
+4. Registrar una solicitud y comprobar que aparece en la lista.
+5. Recargar la página y comprobar que la solicitud sigue ahí, porque está guardada en MongoDB Atlas.
+6. Cerrar sesión y comprobar que vuelve a la pantalla de acceso.
+7. Revisar las evidencias en la carpeta `docs/`.
 
 > No publicar contraseñas, tokens, credenciales ni datos sensibles.
 
@@ -138,4 +171,4 @@ Todos los integrantes deben participar en la exposición con sus cámaras prendi
 
 ---
 
-**Última actualización:** [DD/MM/AAAA]
+**Última actualización:** [15/12/2026]

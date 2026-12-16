@@ -38,7 +38,7 @@ Pruebas realizadas: se comprobó localmente el inicio de sesión, el registro de
 
 Revisamos la aplicación con Lighthouse para conocer su estado y ver qué podemos mejorar.
 
-- **Enlace revisado:** https://ei-prog-web-ava.vercel.app
+- **Enlace revisado:** https://ei-prog-web-ava-six.vercel.app
 - **Entorno:** Producción
 - **Fecha:** 15/12/2026
 - **Dispositivo:** Escritorio
